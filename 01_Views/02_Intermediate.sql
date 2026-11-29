@@ -16,3 +16,32 @@ FROM Users u
 GO
 
 SELECT * FROM vw_AllCustomerOrders WHERE OrderID IS NULL;
+
+-- Q12. Create a View using CASE WHEN
+-- Problem:
+--     Management wants orders classified into three categories:
+--         High Value: amount greater than or equal to 100,000.
+--         Medium Value: amount greater than or equal to 25,000.
+--         Low Value: everything else.
+-- Task:
+--     Create vw_OrderValueCategory .
+-- Hint:
+--     CASE WHEN , ELSE , END
+
+USE EcommerceDB;
+GO
+
+CREATE VIEW vw_OrderValueCategory AS
+SELECT
+    OrderID,
+    UserID,
+    TotalAmount,
+    CASE
+        WHEN TotalAmount >= 100000 THEN 'High Value'
+        WHEN TotalAmount >= 25000 THEN 'Medium Value'
+        ELSE 'Low Value'
+    END AS OrderCategory
+FROM Orders;
+GO
+
+SELECT * FROM vw_OrderValueCategory;
