@@ -45,3 +45,27 @@ FROM Orders;
 GO
 
 SELECT * FROM vw_OrderValueCategory;
+
+--Q13. Filter grouped results using HAVING
+--Problem:
+--	Management wants customers who have placed at least two orders.
+--Task:
+--	Create vw_FrequentCustomers .
+--Hint:
+--	COUNT(),
+--	GROUP BY,
+--	HAVING
+
+USE EcommerceDB;
+GO
+
+CREATE VIEW vw_FrequentCustomers AS
+SELECT UserID, COUNT(OrderID) AS TotalOrders
+FROM Orders
+GROUP BY
+    UserID
+HAVING
+    COUNT(OrderID) >= 2;
+GO
+
+SELECT * FROM vw_FrequentCustomers;
