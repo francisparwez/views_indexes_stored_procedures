@@ -69,3 +69,27 @@ HAVING
 GO
 
 SELECT * FROM vw_FrequentCustomers;
+
+-- Q14. Create a View using a subquery
+-- Problem: Management wants to identify products priced above the average product price.
+-- Task: Create vw_AboveAverageProducts .
+-- Hint: Scalar subquery, AVG() .
+
+USE EcommerceDB;
+GO
+
+CREATE VIEW vw_AboveAverageProducts AS
+SELECT
+    ProductID,
+    ProductName,
+    Category,
+    Price
+FROM Products
+WHERE
+    Price > (
+        SELECT AVG(Price)
+        FROM Products
+    );
+GO
+
+SELECT * FROM vw_AboveAverageProducts;
