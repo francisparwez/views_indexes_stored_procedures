@@ -93,3 +93,30 @@ WHERE
 GO
 
 SELECT * FROM vw_AboveAverageProducts;
+
+-- Q15. Create a View using a CTE
+-- Problem:
+--     Management wants a customer revenue report showing customers whose completed-order revenue exceeds 50,000.
+-- Task: Create vw_HighValueCustomers .
+-- Hint: WITH , CTE, SUM() , HAVING
+
+USE EcommerceDB;
+GO
+
+CREATE VIEW vw_HighValueCustomers AS
+WITH
+    CustomerRevenue AS (
+        SELECT UserID, SUM(TotalAmount) AS TotalRevenue
+        FROM Orders
+        WHERE
+            OrderStatus = 'Completed'
+        GROUP BY
+            UserID
+    )
+SELECT UserID, TotalRevenue
+FROM CustomerRevenue
+WHERE
+    TotalRevenue > 50000;
+GO
+
+SELECT * FROM vw_HighValueCustomers;
