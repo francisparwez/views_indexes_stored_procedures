@@ -120,3 +120,28 @@ WHERE
 GO
 
 SELECT * FROM vw_HighValueCustomers;
+
+-- Q16. Create a View with WITH CHECK OPTION
+-- Problem: Management wants a View containing only Karachi customers. They also want to prevent users from inserting or updating records through the View if those records do not
+-- satisfy the Karachi filter.
+-- Task: Create vw_KarachiUsersRestricted .
+-- Hint: WITH CHECK OPTION
+
+USE EcommerceDB;
+GO
+
+CREATE VIEW vw_KarachiUsersRestricted AS
+SELECT
+    UserID,
+    FirstName,
+    LastName,
+    Email,
+    City
+FROM Users
+WHERE
+    City = 'Karachi'
+WITH
+    CHECK OPTION;
+GO
+
+SELECT * FROM vw_KarachiUsersRestricted;
