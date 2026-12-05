@@ -145,3 +145,20 @@ WITH
 GO
 
 SELECT * FROM vw_KarachiUsersRestricted;
+
+-- Q17. Create a View using SCHEMABINDING
+-- Problem: The database administrator wants to protect a View from changes to its underlying table structure that would invalidate the View.
+-- Task: Create vw_ProductSummaryBound .
+-- Hint: WITH SCHEMABINDING . Use schema-qualified table names and explicitly list columns.
+
+USE EcommerceDB;
+GO
+
+CREATE VIEW dbo.vw_ProductSummaryBound
+WITH
+    SCHEMABINDING AS
+SELECT ProductID, ProductName, Price
+FROM dbo.Products;
+GO
+
+SELECT * FROM vw_ProductSummaryBound;
