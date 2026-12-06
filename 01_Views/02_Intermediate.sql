@@ -162,3 +162,27 @@ FROM dbo.Products;
 GO
 
 SELECT * FROM vw_ProductSummaryBound;
+
+-- Q18. Identify the highest-value order per customer
+-- Problem: Management wants to identify each customer's largest order.
+-- Task: Create vw_LargestCustomerOrder .
+-- Hint: MAX() , GROUP BY , JOIN.
+
+USE EcommerceDB;
+GO
+
+CREATE VIEW vw_LargestCustomerOrder AS
+WITH
+    MaxOrders AS (
+        SELECT UserID, MAX(TotalAmount) AS HighestOrder
+        FROM Orders
+        GROUP BY
+            UserID
+    )
+SELECT o.UserID, o.OrderID, o.TotalAmount
+FROM Orders o
+    INNER JOIN MaxOrders m ON o.UserID = m.UserID
+    AND o.TotalAmount = m.HighestOrder;
+GO
+
+SELECT * FROM vw_LargestCustomerOrder;
