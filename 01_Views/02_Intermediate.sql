@@ -186,3 +186,26 @@ FROM Orders o
 GO
 
 SELECT * FROM vw_LargestCustomerOrder;
+
+-- Q19. Create a View using a window function
+-- Problem: Management wants every order ranked by amount within its customer group.
+-- Task: Create vw_CustomerOrderRanking .
+-- Hint: ROW_NUMBER() , OVER() , PARTITION BY , ORDER BY .
+
+USE EcommerceDB;
+GO
+
+CREATE VIEW vw_CustomerOrderRanking AS
+SELECT
+    OrderID,
+    UserID,
+    TotalAmount,
+    ROW_NUMBER() OVER (
+        PARTITION BY
+            UserID
+        ORDER BY TotalAmount DESC, OrderID
+    ) AS OrderRank
+FROM Orders;
+GO
+
+SELECT * FROM vw_CustomerOrderRanking;
