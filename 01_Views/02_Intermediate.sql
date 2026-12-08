@@ -209,3 +209,41 @@ FROM Orders;
 GO
 
 SELECT * FROM vw_CustomerOrderRanking;
+
+-- Q20. Understand View performance and dependencies
+-- Problem: You have created several Views using JOINs, aggregations and subqueries. Management reports that some reports are slow.
+-- Task: Inspect the View definition and its dependencies, and retrieve its execution plan.
+-- Hint: sp_helptext , sys.sql_expression_dependencies , Actual Execution Plan.
+
+USE EcommerceDB;
+GO
+
+SELECT
+    name,
+    schema_id,
+    OBJECT_ID (
+        QUOTENAME (SCHEMA_NAME (schema_id)) + '.' + QUOTENAME (name)
+    ) AS ViewObjectID
+FROM sys.views
+WHERE
+    name = 'vw_OrderDetails';
+GO
+
+-- Inspect View definition
+EXEC sp_helptext 'dbo.vw_OrderDetails';
+GO
+
+-- Inspect View dependencies
+SELECT
+    OBJECT_SCHEMA_NAME (referencing_id) AS referencing_schema_name,
+    OBJECT_NAME (referencing_id) AS referencing_entity_name,
+    referenced_schema_name,
+    referenced_entity_name
+FROM sys.sql_expression_dependencies
+WHERE
+    referencing_id = OBJECT_ID ('dbo.vw_OrderDetails');
+GO
+
+-- Query the View
+SELECT * FROM dbo.vw_OrderDetails;
+GO
