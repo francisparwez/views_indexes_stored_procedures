@@ -13,7 +13,7 @@ This project focuses on three important SQL Server topics:
 | Stored Procedures |        20 | 10 Beginner + 10 Intermediate     |
 | **Total**         |    **60** | **30 Beginner + 30 Intermediate** |
 
-Each exercise is based on a business scenario and is documented in the accompanying practice material with a problem statement, task, hint, T-SQL implementation and explanation. Completed exercise scripts are saved in their respective module folders. Currently, Beginner Views Q1–Q10 and Intermediate Views Q11–Q20 are implemented; the Indexes and Stored Procedures exercises are pending.
+Each exercise is based on a business scenario and is documented in the accompanying practice material with a problem statement, task, hint, T-SQL implementation and explanation. Completed exercise scripts are saved in their respective module folders. Currently, Beginner Views Q1–Q10, Intermediate Views Q11–Q20 and Beginner Indexes Q1 are implemented; the remaining Indexes and Stored Procedures exercises are pending.
 
 ## Database Context
 
@@ -135,7 +135,7 @@ The questions below describe the View exercises. Q1–Q10 are implemented in `01
 
 **20 Questions · 10 Beginner + 10 Intermediate**
 
-The questions below describe the Index exercises to be implemented. The setup script creates clustered primary-key indexes and the unique constraint on `Users.Email`; it does not create the additional exercise indexes.
+The questions below describe the Index exercises. Beginner Indexes Q1 is implemented in `02_Indexes/01_Beginner.sql`. The setup script creates clustered primary-key indexes and the unique constraint on `Users.Email`; it does not create the additional exercise indexes.
 
 ### Learning Objectives
 
@@ -152,18 +152,18 @@ The questions below describe the Index exercises to be implemented. The setup sc
 
 ### Beginner Exercises (Q1–Q10)
 
-| Question | Objective / Implementation                               |
-| -------- | -------------------------------------------------------- |
-| Q1       | Inspect existing indexes using `sys.indexes`.            |
-| Q2       | Create a nonclustered index on Users.City.               |
-| Q3       | Create a nonclustered index on Orders.OrderDate.         |
-| Q4       | Create a nonclustered index on Orders.OrderStatus.       |
-| Q5       | Understand unique indexes and uniqueness enforcement.    |
-| Q6       | Create a composite index on UserID and OrderDate.        |
-| Q7       | Create a separate practice table with a clustered index. |
-| Q8       | Create a nonclustered index with included columns.       |
-| Q9       | Remove an index using DROP INDEX IF EXISTS.              |
-| Q10      | Compare query execution plans and index access methods.  |
+| Question | Objective / Implementation                                                                                                                                                                    |
+| -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Q1       | <u>Completed</u> — inspect indexes on `dbo.Users` using `sys.indexes` and `OBJECT_ID()`; retrieve index names, types, uniqueness and primary-key information in `02_Indexes/01_Beginner.sql`. |
+| Q2       | Create a nonclustered index on Users.City.                                                                                                                                                    |
+| Q3       | Create a nonclustered index on Orders.OrderDate.                                                                                                                                              |
+| Q4       | Create a nonclustered index on Orders.OrderStatus.                                                                                                                                            |
+| Q5       | Understand unique indexes and uniqueness enforcement.                                                                                                                                         |
+| Q6       | Create a composite index on UserID and OrderDate.                                                                                                                                             |
+| Q7       | Create a separate practice table with a clustered index.                                                                                                                                      |
+| Q8       | Create a nonclustered index with included columns.                                                                                                                                            |
+| Q9       | Remove an index using DROP INDEX IF EXISTS.                                                                                                                                                   |
+| Q10      | Compare query execution plans and index access methods.                                                                                                                                       |
 
 ### Intermediate Exercises (Q11–Q20)
 
@@ -285,7 +285,8 @@ The questions below describe the Stored Procedure exercises to be implemented. T
 - [x] Complete Intermediate Views Q18: create `vw_LargestCustomerOrder` using a CTE, `MAX(TotalAmount)` and a JOIN to retrieve each customer's highest-value order.
 - [x] Complete Intermediate Views Q19: create `vw_CustomerOrderRanking` using `ROW_NUMBER()` and `PARTITION BY UserID` to rank each customer's orders by amount.
 - [x] Complete Intermediate Views Q20: inspect `dbo.vw_OrderDetails` with `sp_helptext` and `sys.sql_expression_dependencies`, then query the View.
-- [ ] Complete 10 Beginner Indexes exercises.
+- [x] Complete Beginner Indexes Q1: inspect `dbo.Users` indexes using `sys.indexes` and `OBJECT_ID()`, identifying the clustered primary-key index `PK_Users` and the unique nonclustered index `UQ_Users_Email`.
+- [ ] Complete the remaining 9 Beginner Indexes exercises.
 - [ ] Complete 10 Intermediate Indexes exercises.
 - [ ] Complete 10 Beginner Stored Procedures exercises.
 - [ ] Complete 10 Intermediate Stored Procedures exercises.
