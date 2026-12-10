@@ -26,3 +26,23 @@ WHERE
 -- - Nonclustered unique index created by the UNIQUE constraint on Email.
 -- - Prevents duplicate email addresses.
 -- - Is not a primary key.
+
+-- Q2. Create a nonclustered index
+-- Problem: Customer service frequently searches customers by City.
+-- Task: Create a nonclustered index named IX_Users_City on the City column.
+-- Hint: CREATE NONCLUSTERED INDEX , ON
+
+USE EcommerceDB;
+GO
+
+CREATE NONCLUSTERED INDEX IX_Users_City ON Users (City);
+GO
+
+SELECT
+    name AS IndexName,
+    type_desc AS IndexType,
+    is_unique AS IsUnique
+FROM sys.indexes
+WHERE
+    name = 'IX_Users_City'
+    AND object_id = OBJECT_ID ('dbo.Users');
