@@ -46,3 +46,23 @@ FROM sys.indexes
 WHERE
     name = 'IX_Users_City'
     AND object_id = OBJECT_ID ('dbo.Users');
+
+-- Q3. Create an index on OrderDate
+-- Problem: Management frequently retrieves orders placed on specific dates.
+-- Task: Create IX_Orders_OrderDate on the OrderDate column.
+-- Hint: CREATE INDEX .
+
+USE EcommerceDB;
+GO
+
+CREATE NONCLUSTERED INDEX IX_Orders_OrderDate ON Orders (OrderDate);
+GO
+
+SELECT
+    name AS IndexName,
+    type_desc AS IndexType,
+    is_unique AS IsUnique
+FROM sys.indexes
+WHERE
+    name = 'IX_Orders_OrderDate'
+    AND object_id = OBJECT_ID ('dbo.Orders');
