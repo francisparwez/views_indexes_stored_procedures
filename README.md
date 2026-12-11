@@ -13,7 +13,7 @@ This project focuses on three important SQL Server topics:
 | Stored Procedures |        20 | 10 Beginner + 10 Intermediate     |
 | **Total**         |    **60** | **30 Beginner + 30 Intermediate** |
 
-Each exercise is based on a business scenario and is documented in the accompanying practice material with a problem statement, task, hint, T-SQL implementation and explanation. Completed exercise scripts are saved in their respective module folders. Currently, Beginner Views Q1–Q10, Intermediate Views Q11–Q20 and Beginner Indexes Q1–Q3 are implemented; the remaining Indexes and Stored Procedures exercises are pending.
+Each exercise is based on a business scenario and is documented in the accompanying practice material with a problem statement, task, hint, T-SQL implementation and explanation. Completed exercise scripts are saved in their respective module folders. Currently, Beginner Views Q1–Q10, Intermediate Views Q11–Q20 and Beginner Indexes Q1–Q4 are implemented; the remaining Indexes and Stored Procedures exercises are pending.
 
 ## Database Context
 
@@ -58,15 +58,17 @@ The setup script creates and populates the database with:
 
 The sample data covers multiple cities and product categories, four order statuses (`Pending`, `Shipped`, `Completed` and `Cancelled`), varied order amounts, and repeat customers. Orders are assigned to the first 25 users, leaving 10 users without orders for LEFT JOIN exercises. The 70 orders reference five of the 35 products, so the remaining products have no matching order records. Order dates range from 2025-01-01 to 2025-03-14.
 
-## Project Structure
+# Project Structure
 
-```text
+```
 views_indexes_stored_procedures/
-├── 00_Database_Setup/
+├── 00_Database_Setup
 │   └── ecommerce_database.sql
-├── 01_Views/
+├── 01_Views
 │   ├── 01_Beginner.sql
 │   └── 02_Intermediate.sql
+├── 02_Indexes
+│   └── 01_Beginner.sql
 └── README.md
 ```
 
@@ -135,7 +137,7 @@ The questions below describe the View exercises. Q1–Q10 are implemented in `01
 
 **20 Questions · 10 Beginner + 10 Intermediate**
 
-The questions below describe the Index exercises. Beginner Indexes Q1–Q3 are implemented in `02_Indexes/01_Beginner.sql`. The setup script creates clustered primary-key indexes and the unique constraint on `Users.Email`; it does not create the additional exercise indexes.
+The questions below describe the Index exercises. Beginner Indexes Q1–Q4 are implemented in `02_Indexes/01_Beginner.sql`. The setup script creates clustered primary-key indexes and the unique constraint on `Users.Email`; it does not create the additional exercise indexes.
 
 ### Learning Objectives
 
@@ -152,18 +154,18 @@ The questions below describe the Index exercises. Beginner Indexes Q1–Q3 are i
 
 ### Beginner Exercises (Q1–Q10)
 
-| Question | Objective / Implementation                                                                                                                                                                    |
-| -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Q1       | <u>Completed</u> — inspect indexes on `dbo.Users` using `sys.indexes` and `OBJECT_ID()`; retrieve index names, types, uniqueness and primary-key information in `02_Indexes/01_Beginner.sql`. |
-| Q2       | <u>Completed</u> — create the nonclustered index `IX_Users_City` on `dbo.Users(City)` and verify it through `sys.indexes` in `02_Indexes/01_Beginner.sql`.                                    |
-| Q3       | <u>Completed</u> — create the nonclustered index `IX_Orders_OrderDate` on `dbo.Orders(OrderDate)` and verify it through `sys.indexes` in `02_Indexes/01_Beginner.sql`.                        |
-| Q4       | Create a nonclustered index on Orders.OrderStatus.                                                                                                                                            |
-| Q5       | Understand unique indexes and uniqueness enforcement.                                                                                                                                         |
-| Q6       | Create a composite index on UserID and OrderDate.                                                                                                                                             |
-| Q7       | Create a separate practice table with a clustered index.                                                                                                                                      |
-| Q8       | Create a nonclustered index with included columns.                                                                                                                                            |
-| Q9       | Remove an index using DROP INDEX IF EXISTS.                                                                                                                                                   |
-| Q10      | Compare query execution plans and index access methods.                                                                                                                                       |
+| Question | Objective / Implementation                                                                                                                                                                            |
+| -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Q1       | <u>Completed</u> — inspect indexes on `dbo.Users` using `sys.indexes` and `OBJECT_ID()`; retrieve index names, types, uniqueness and primary-key information in `02_Indexes/01_Beginner.sql`.         |
+| Q2       | <u>Completed</u> — create the nonclustered index `IX_Users_City` on `dbo.Users(City)` and verify it through `sys.indexes` in `02_Indexes/01_Beginner.sql`.                                            |
+| Q3       | <u>Completed</u> — create the nonclustered index `IX_Orders_OrderDate` on `dbo.Orders(OrderDate)` and verify it through `sys.indexes` in `02_Indexes/01_Beginner.sql`.                                |
+| Q4       | <u>Completed</u> — create the nonclustered index `IX_Orders_OrderStatus` on `dbo.Orders(OrderStatus)` and verify its name, type and uniqueness through `sys.indexes` in `02_Indexes/01_Beginner.sql`. |
+| Q5       | Understand unique indexes and uniqueness enforcement.                                                                                                                                                 |
+| Q6       | Create a composite index on UserID and OrderDate.                                                                                                                                                     |
+| Q7       | Create a separate practice table with a clustered index.                                                                                                                                              |
+| Q8       | Create a nonclustered index with included columns.                                                                                                                                                    |
+| Q9       | Remove an index using DROP INDEX IF EXISTS.                                                                                                                                                           |
+| Q10      | Compare query execution plans and index access methods.                                                                                                                                               |
 
 ### Intermediate Exercises (Q11–Q20)
 
@@ -288,7 +290,8 @@ The questions below describe the Stored Procedure exercises to be implemented. T
 - [x] Complete Beginner Indexes Q1: inspect `dbo.Users` indexes using `sys.indexes` and `OBJECT_ID()`, identifying the clustered primary-key index `PK_Users` and the unique nonclustered index `UQ_Users_Email`.
 - [x] Complete Beginner Indexes Q2: create the nonclustered index `IX_Users_City` on `dbo.Users(City)` and verify its name, type and uniqueness through `sys.indexes`.
 - [x] Complete Beginner Indexes Q3: create the nonclustered index `IX_Orders_OrderDate` on `dbo.Orders(OrderDate)` and verify its name, type and uniqueness through `sys.indexes`.
-- [ ] Complete the remaining 7 Beginner Indexes exercises.
+- [x] Complete Beginner Indexes Q4: create the nonclustered index `IX_Orders_OrderStatus` on `dbo.Orders(OrderStatus)` and verify its name, type and uniqueness through `sys.indexes`.
+- [ ] Complete the remaining 6 Beginner Indexes exercises.
 - [ ] Complete 10 Intermediate Indexes exercises.
 - [ ] Complete 10 Beginner Stored Procedures exercises.
 - [ ] Complete 10 Intermediate Stored Procedures exercises.

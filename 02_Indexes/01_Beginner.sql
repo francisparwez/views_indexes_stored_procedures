@@ -66,3 +66,23 @@ FROM sys.indexes
 WHERE
     name = 'IX_Orders_OrderDate'
     AND object_id = OBJECT_ID ('dbo.Orders');
+
+-- Q4. Create an index on OrderStatus
+-- Problem: The operations team frequently retrieves pending orders.
+-- Task: Create IX_Orders_OrderStatus .
+-- Hint: Index the column used in the WHERE condition.
+
+USE EcommerceDB;
+GO
+
+CREATE NONCLUSTERED INDEX IX_Orders_OrderStatus ON Orders (OrderStatus);
+GO
+
+SELECT
+    name AS IndexName,
+    type_desc AS IndexType,
+    is_unique AS IsUnique
+FROM sys.indexes
+WHERE
+    name = 'IX_Orders_OrderStatus'
+    AND object_id = OBJECT_ID ('dbo.Orders');
