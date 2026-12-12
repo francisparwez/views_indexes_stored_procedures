@@ -86,3 +86,41 @@ FROM sys.indexes
 WHERE
     name = 'IX_Orders_OrderStatus'
     AND object_id = OBJECT_ID ('dbo.Orders');
+
+-- Q5. Create a unique index
+-- Problem: Management wants to ensure that no two users can share the same email address.
+-- The Email column already has a UNIQUE constraint in our schema.
+-- Task: Understand how to create a unique index for a similar column that does not already
+-- have a uniqueness constraint.
+-- Hint: CREATE UNIQUE INDEX .
+
+USE EcommerceDB;
+GO
+
+DROP TABLE IF EXISTS dbo.Usernames;
+GO
+
+CREATE TABLE Usernames (
+    UsernameID INT IDENTITY (1, 1) PRIMARY KEY,
+    Username VARCHAR(50) NOT NULL
+);
+GO
+
+CREATE UNIQUE NONCLUSTERED INDEX IX_Usernames_Username ON Usernames (Username);
+GO
+
+INSERT INTO Usernames (Username) VALUES ('francis');
+GO
+
+-- DUPLICATE username
+INSERT INTO Usernames (Username) VALUES ('francis');
+GO
+
+SELECT
+    name AS IndexName,
+    type_desc AS IndexType,
+    is_unique AS IsUnique
+FROM sys.indexes
+WHERE
+    name = 'IX_Usernames_Username'
+    AND object_id = OBJECT_ID ('dbo.Usernames');
