@@ -124,3 +124,22 @@ FROM sys.indexes
 WHERE
     name = 'IX_Usernames_Username'
     AND object_id = OBJECT_ID ('dbo.Usernames');
+
+-- Q6. Create a composite index
+-- Problem: The sales team frequently searches orders by UserID and OrderDate together.
+-- Task: Create IX_Orders_UserID_OrderDate .
+-- Hint: Multiple columns inside one index definition.
+
+USE EcommerceDB;
+GO
+
+CREATE NONCLUSTERED INDEX IX_Orders_UserID_OrderDate ON Orders (UserID, OrderDate);
+GO
+
+SELECT
+    name AS IndexName,
+    type_desc AS IndexType
+FROM sys.indexes
+WHERE
+    name = 'IX_Orders_UserID_OrderDate'
+    AND object_id = OBJECT_ID ('dbo.Orders');
