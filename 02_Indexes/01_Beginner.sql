@@ -143,3 +143,28 @@ FROM sys.indexes
 WHERE
     name = 'IX_Orders_UserID_OrderDate'
     AND object_id = OBJECT_ID ('dbo.Orders');
+
+-- Q7. Create a clustered index on a new table
+-- Problem: You want to understand how clustered indexes work without interfering with the existing primary-key indexes.
+-- Task: Create a practice table and a clustered index on its CustomerID.
+-- Hint: CREATE TABLE , CREATE CLUSTERED INDEX
+
+USE EcommerceDB;
+GO
+
+CREATE TABLE CustomerIndexDemo (
+    CustomerID INT NOT NULL,
+    CustomerName VARCHAR(100),
+    City VARCHAR(50)
+);
+GO
+CREATE CLUSTERED INDEX IX_CustomerIndexDemo_CustomerID ON CustomerIndexDemo (CustomerID);
+GO
+
+SELECT
+    name AS IndexName,
+    type_desc AS IndexType,
+    is_unique AS IsUnique
+FROM sys.indexes
+WHERE
+    object_id = OBJECT_ID ('dbo.CustomerIndexDemo');
