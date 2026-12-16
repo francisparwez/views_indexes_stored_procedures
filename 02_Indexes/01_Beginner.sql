@@ -168,3 +168,14 @@ SELECT
 FROM sys.indexes
 WHERE
     object_id = OBJECT_ID ('dbo.CustomerIndexDemo');
+
+-- Q8. Create a nonclustered index with INCLUDE
+-- Problem: Customer service searches users by City and frequently displays their names and email addresses.
+-- Task: Create an index on City that also includes FirstName, LastName and Email.
+-- Hint: INCLUDE .
+
+USE EcommerceDB;
+GO
+
+CREATE NONCLUSTERED INDEX IX_Users_City_Include ON dbo.Users (City) INCLUDE (FirstName, LastName, Email);
+GO
