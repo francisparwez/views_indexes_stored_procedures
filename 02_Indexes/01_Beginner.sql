@@ -179,3 +179,22 @@ GO
 
 CREATE NONCLUSTERED INDEX IX_Users_City_Include ON dbo.Users (City) INCLUDE (FirstName, LastName, Email);
 GO
+
+-- Q9. Delete an index
+-- Problem: You have determined that an index named IX_Orders_OrderStatus is no longer required.
+-- Task: Remove it safely.
+-- Hint: DROP INDEX IF EXISTS
+
+USE EcommerceDB;
+GO
+
+DROP INDEX IF EXISTS IX_Orders_OrderStatus ON Orders;
+GO
+
+SELECT
+    name AS IndexName,
+    type_desc AS IndexType
+FROM sys.indexes
+WHERE
+    name = 'IX_Orders_OrderStatus'
+    AND object_id = OBJECT_ID ('dbo.Orders');

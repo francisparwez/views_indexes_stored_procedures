@@ -13,7 +13,7 @@ This project focuses on three important SQL Server topics:
 | Stored Procedures |        20 | 10 Beginner + 10 Intermediate     |
 | **Total**         |    **60** | **30 Beginner + 30 Intermediate** |
 
-Each exercise is based on a business scenario and is documented in the accompanying practice material with a problem statement, task, hint, T-SQL implementation and explanation. Completed exercise scripts are saved in their respective module folders. Currently, Beginner Views Q1–Q10, Intermediate Views Q11–Q20 and Beginner Indexes Q1–Q8 are implemented; the remaining Indexes and Stored Procedures exercises are pending.
+Each exercise is based on a business scenario and is documented in the accompanying practice material with a problem statement, task, hint, T-SQL implementation and explanation. Completed exercise scripts are saved in their respective module folders. Currently, Beginner Views Q1–Q10, Intermediate Views Q11–Q20 and Beginner Indexes Q1–Q9 are implemented; the remaining Indexes and Stored Procedures exercises are pending.
 
 ## Database Context
 
@@ -137,7 +137,7 @@ The questions below describe the View exercises. Q1–Q10 are implemented in `01
 
 **20 Questions · 10 Beginner + 10 Intermediate**
 
-The questions below describe the Index exercises. Beginner Indexes Q1–Q8 are implemented in `02_Indexes/01_Beginner.sql`. The setup script creates clustered primary-key indexes and the unique constraint on `Users.Email`; it does not create the additional exercise indexes.
+The questions below describe the Index exercises. Beginner Indexes Q1–Q9 are implemented in `02_Indexes/01_Beginner.sql`. The setup script creates clustered primary-key indexes and the unique constraint on `Users.Email`; it does not create the additional exercise indexes.
 
 ### Learning Objectives
 
@@ -164,7 +164,7 @@ The questions below describe the Index exercises. Beginner Indexes Q1–Q8 are i
 | Q6       | <u>Completed</u> — create the nonclustered composite index `IX_Orders_UserID_OrderDate` on `dbo.Orders(UserID, OrderDate)` and verify it through `sys.indexes` in `02_Indexes/01_Beginner.sql`.                                                                     |
 | Q7       | <u>Completed</u> — create `dbo.CustomerIndexDemo` with `CustomerID`, `CustomerName` and `City`, add the clustered index `IX_CustomerIndexDemo_CustomerID` on `CustomerID`, and verify it through `sys.indexes` in `02_Indexes/01_Beginner.sql`.                     |
 | Q8       | <u>Completed</u> — create the nonclustered covering index `IX_Users_City_Include` on `dbo.Users(City)` with `FirstName`, `LastName` and `Email` as included columns, supporting city searches that return customer contact details in `02_Indexes/01_Beginner.sql`. |
-| Q9       | Remove an index using DROP INDEX IF EXISTS.                                                                                                                                                                                                                         |
+| Q9       | <u>Completed</u> — remove `IX_Orders_OrderStatus` from `dbo.Orders` using `DROP INDEX IF EXISTS`, then verify its removal through `sys.indexes` in `02_Indexes/01_Beginner.sql`; zero matching rows confirms deletion.                                              |
 | Q10      | Compare query execution plans and index access methods.                                                                                                                                                                                                             |
 
 ### Intermediate Exercises (Q11–Q20)
@@ -295,7 +295,8 @@ The questions below describe the Stored Procedure exercises to be implemented. T
 - [x] Complete Beginner Indexes Q6: create the nonclustered composite index `IX_Orders_UserID_OrderDate` on `dbo.Orders(UserID, OrderDate)` and verify it through `sys.indexes`.
 - [x] Complete Beginner Indexes Q7: create `dbo.CustomerIndexDemo`, add the clustered index `IX_CustomerIndexDemo_CustomerID` on `CustomerID`, and verify it through `sys.indexes`.
 - [x] Complete Beginner Indexes Q8: create the nonclustered covering index `IX_Users_City_Include` on `dbo.Users(City)` with `FirstName`, `LastName` and `Email` as included columns.
-- [ ] Complete the remaining 2 Beginner Indexes exercises.
+- [x] Complete Beginner Indexes Q9: remove `IX_Orders_OrderStatus` from `dbo.Orders` using `DROP INDEX IF EXISTS` and verify its removal through `sys.indexes`.
+- [ ] Complete the remaining 1 Beginner Indexes exercise.
 - [ ] Complete 10 Intermediate Indexes exercises.
 - [ ] Complete 10 Beginner Stored Procedures exercises.
 - [ ] Complete 10 Intermediate Stored Procedures exercises.
