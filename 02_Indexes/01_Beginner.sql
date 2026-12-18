@@ -198,3 +198,21 @@ FROM sys.indexes
 WHERE
     name = 'IX_Orders_OrderStatus'
     AND object_id = OBJECT_ID ('dbo.Orders');
+
+-- Q10. Compare table scanning and index usage
+-- Problem: You want to understand how SQL Server executes a query that filters users by City.
+-- Task: Retrieve Karachi customers and inspect the execution plan.
+-- Hint: Actual Execution Plan in SSMS, Index Seek, Index Scan, Table Scan.
+
+-- Explanation: Execute this query in SSMS with Include Actual Execution Plan enabled (Ctrl + M).
+-- Inspect whether SQL Server chooses an Index Seek, Index Scan or another access method.
+-- An Index Seek navigates to matching index entries. A scan reads through an index or table structure.
+-- Important: SQL Server's optimiser chooses the execution plan based on estimated cost. An index does not guarantee an Index Seek.
+
+USE EcommerceDB;
+GO
+
+SELECT UserID, FirstName, LastName, City
+FROM dbo.Users
+WHERE
+    City = 'Karachi';
