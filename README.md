@@ -13,7 +13,7 @@ This project focuses on three important SQL Server topics:
 | Stored Procedures |        20 | 10 Beginner + 10 Intermediate     |
 | **Total**         |    **60** | **30 Beginner + 30 Intermediate** |
 
-Each exercise is based on a business scenario and is documented in the accompanying practice material with a problem statement, task, hint, T-SQL implementation and explanation. Completed exercise scripts are saved in their respective module folders. Currently, Beginner Views Q1–Q10, Intermediate Views Q11–Q20 and Beginner Indexes Q1–Q10 are implemented; the remaining Indexes and Stored Procedures exercises are pending.
+Each exercise is based on a business scenario and is documented in the accompanying practice material with a problem statement, task, hint, T-SQL implementation and explanation. Completed exercise scripts are saved in their respective module folders. Currently, Beginner Views Q1–Q10, Intermediate Views Q11–Q20 and Beginner Indexes Q1–Q10 and Intermediate Indexes Q11 are implemented; the remaining Indexes and Stored Procedures exercises are pending.
 
 ## Database Context
 
@@ -68,7 +68,8 @@ views_indexes_stored_procedures/
 │   ├── 01_Beginner.sql
 │   └── 02_Intermediate.sql
 ├── 02_Indexes
-│   └── 01_Beginner.sql
+│   ├── 01_Beginner.sql
+│   └── 02_Intermediate.sql
 └── README.md
 ```
 
@@ -137,7 +138,7 @@ The questions below describe the View exercises. Q1–Q10 are implemented in `01
 
 **20 Questions · 10 Beginner + 10 Intermediate**
 
-The questions below describe the Index exercises. Beginner Indexes Q1–Q10 are implemented in `02_Indexes/01_Beginner.sql`. The setup script creates clustered primary-key indexes and the unique constraint on `Users.Email`; it does not create the additional exercise indexes.
+The questions below describe the Index exercises. Beginner Indexes Q1–Q10 are implemented in `02_Indexes/01_Beginner.sql`, and Intermediate Index Q11 is implemented in `02_Indexes/02_Intermediate.sql`. The setup script creates clustered primary-key indexes and the unique constraint on `Users.Email`; it does not create the additional exercise indexes.
 
 ### Learning Objectives
 
@@ -169,18 +170,18 @@ The questions below describe the Index exercises. Beginner Indexes Q1–Q10 are 
 
 ### Intermediate Exercises (Q11–Q20)
 
-| Question | Objective / Implementation                                          |
-| -------- | ------------------------------------------------------------------- |
-| Q11      | Create a filtered index for Pending orders.                         |
-| Q12      | Create a composite covering index with INCLUDE.                     |
-| Q13      | Understand composite index key order and create an OrderDate index. |
-| Q14      | Inspect and create an index supporting Orders.UserID joins.         |
-| Q15      | Inspect index fragmentation using `sys.dm_db_index_physical_stats`. |
-| Q16      | Reorganise an index using ALTER INDEX REORGANIZE.                   |
-| Q17      | Rebuild an index using ALTER INDEX REBUILD.                         |
-| Q18      | Inspect index usage statistics using `sys.dm_db_index_usage_stats`. |
-| Q19      | Create an index with FILLFACTOR = 80.                               |
-| Q20      | Review missing-index recommendations using SQL Server DMVs.         |
+| Question | Objective / Implementation                                                                                                                                                                                                                                                         |
+| -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Q11      | <u>Completed</u> — create the filtered nonclustered index `IX_Orders_Pending` on `dbo.Orders(OrderDate)`, including `UserID` and `TotalAmount`, with the filter `OrderStatus = 'Pending'`; verify its filter definition through `sys.indexes` in `02_Indexes/02_Intermediate.sql`. |
+| Q12      | Create a composite covering index with INCLUDE.                                                                                                                                                                                                                                    |
+| Q13      | Understand composite index key order and create an OrderDate index.                                                                                                                                                                                                                |
+| Q14      | Inspect and create an index supporting Orders.UserID joins.                                                                                                                                                                                                                        |
+| Q15      | Inspect index fragmentation using `sys.dm_db_index_physical_stats`.                                                                                                                                                                                                                |
+| Q16      | Reorganise an index using ALTER INDEX REORGANIZE.                                                                                                                                                                                                                                  |
+| Q17      | Rebuild an index using ALTER INDEX REBUILD.                                                                                                                                                                                                                                        |
+| Q18      | Inspect index usage statistics using `sys.dm_db_index_usage_stats`.                                                                                                                                                                                                                |
+| Q19      | Create an index with FILLFACTOR = 80.                                                                                                                                                                                                                                              |
+| Q20      | Review missing-index recommendations using SQL Server DMVs.                                                                                                                                                                                                                        |
 
 ## Module 3 – Stored Procedures
 
@@ -297,7 +298,8 @@ The questions below describe the Stored Procedure exercises to be implemented. T
 - [x] Complete Beginner Indexes Q8: create the nonclustered covering index `IX_Users_City_Include` on `dbo.Users(City)` with `FirstName`, `LastName` and `Email` as included columns.
 - [x] Complete Beginner Indexes Q9: remove `IX_Orders_OrderStatus` from `dbo.Orders` using `DROP INDEX IF EXISTS` and verify its removal through `sys.indexes`.
 - [x] Complete Beginner Indexes Q10: retrieve Karachi users and inspect the Actual Execution Plan in SSMS to understand index access methods and the optimiser's cost-based choice.
-- [ ] Complete 10 Intermediate Indexes exercises.
+- [x] Complete Intermediate Indexes Q11: create the filtered nonclustered index `IX_Orders_Pending` on `dbo.Orders(OrderDate)`, include `UserID` and `TotalAmount`, filter to Pending orders, and verify the index through `sys.indexes`.
+- [ ] Complete the remaining 9 Intermediate Indexes exercises.
 - [ ] Complete 10 Beginner Stored Procedures exercises.
 - [ ] Complete 10 Intermediate Stored Procedures exercises.
 - [ ] Inspect query execution plans.
