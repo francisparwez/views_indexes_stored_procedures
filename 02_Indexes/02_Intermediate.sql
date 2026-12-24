@@ -59,3 +59,48 @@ FROM sys.indexes
 WHERE
     name = 'IX_Orders_UserID_Date_Include'
     AND object_id = OBJECT_ID ('dbo.Orders');
+
+-- Q13. Understand index key order
+-- Problem: You have a composite index on UserID and OrderDate.
+-- Management frequently runs two types of queries:
+--     1. Search by UserID.
+--     2. Search by OrderDate only.
+-- Task: Explain whether the existing index efficiently supports both queries and create an
+-- additional index if appropriate.
+-- Hint: Composite index leftmost-prefix principle.
+
+-- Explanation: An index on (UserID, OrderDate) can support searches by UserID and by both columns together. It is generally not an efficient direct access path for searching by OrderDate alone.
+
+USE EcommerceDB;
+GO
+
+-- Inspect the existing indexes on Orders
+SELECT
+    name AS IndexName,
+    type_desc AS IndexType
+FROM sys.indexes
+WHERE
+    object_id = OBJECT_ID ('dbo.Orders')
+    AND name IN (
+        'IX_Orders_UserID_OrderDate',
+        'IX_Orders_OrderDate'
+    );
+GO
+
+-- Test 1: Search by UserID
+SELECT * FROM dbo.Orders WHERE UserID = 1;
+GO
+
+-- Test 2: Search by OrderDate only
+SELECT * FROM dbo.Orders WHERE OrderDate >= '2025-01-01';
+GO
+
+-- Explanation:
+-- IX_Orders_UserID_OrderDate supports searches using UserID
+-- and searches using both UserID and OrderDate.
+--
+-- It is not generally an efficient direct access path
+-- for searches using OrderDate alone.
+--
+-- IX_Orders_OrderDate provides a separate index for
+-- searches using OrderDate.
