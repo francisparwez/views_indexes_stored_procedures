@@ -104,3 +104,41 @@ GO
 --
 -- IX_Orders_OrderDate provides a separate index for
 -- searches using OrderDate.
+
+--
+--
+--
+
+-- Q14. Create an index to support JOIN operations
+-- Problem: The application frequently joins Orders with Users using UserID.
+-- Task: Inspect existing indexes and create a suitable nonclustered index on Orders.UserID if one does not already exist.
+-- Hint: sys.indexes , CREATE INDEX
+
+-- Explanation: The index provides an access path for joins and searches involving UserID.
+-- A foreign-key constraint does not automatically create an index on the referencing column in SQL Server.
+
+USE EcommerceDB;
+GO
+
+-- Create an index on Orders.UserID if it does not already exist
+IF NOT EXISTS (
+    SELECT 1
+    FROM sys.indexes
+    WHERE
+        object_id = OBJECT_ID ('dbo.Orders')
+        AND name = 'IX_Orders_UserID'
+) BEGIN CREATE NONCLUSTERED INDEX IX_Orders_UserID ON dbo.Orders (UserID);
+
+END;
+GO
+
+-- Verify the index
+SELECT
+    name AS IndexName,
+    type_desc AS IndexType,
+    is_unique AS IsUnique
+FROM sys.indexes
+WHERE
+    object_id = OBJECT_ID ('dbo.Orders')
+    AND name = 'IX_Orders_UserID';
+GO
