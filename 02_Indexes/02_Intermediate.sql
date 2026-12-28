@@ -142,3 +142,29 @@ WHERE
     object_id = OBJECT_ID ('dbo.Orders')
     AND name = 'IX_Orders_UserID';
 GO
+
+-- Q15. Inspect index fragmentation
+-- Problem: Your database administrator suspects that some indexes have become fragmented after repeated data modifications.
+-- Task: Retrieve fragmentation information for Orders indexes.
+-- Hint: sys.dm_db_index_physical_stats
+
+-- Explanation: The dynamic management function provides physical index statistics, including fragmentation percentage and page count.
+-- Best practice: Do not rebuild every index automatically. Consider fragmentation, page count, workload and actual performance.
+
+USE EcommerceDB;
+GO
+
+SELECT
+    OBJECT_NAME (ips.object_id) AS TableName,
+    i.name AS IndexName,
+    ips.index_type_desc,
+    ips.avg_fragmentation_in_percent,
+    ips.page_count
+FROM sys.dm_db_index_physical_stats (
+        DB_ID (), OBJECT_ID ('dbo.Orders'), NULL, NULL, 'LIMITED'
+    ) AS ips
+    INNER JOIN sys.indexes AS i ON ips.object_id = i.object_id
+    AND ips.index_id = i.index_id
+WHERE
+    i.name IS NOT NULL;
+GO
