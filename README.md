@@ -13,7 +13,7 @@ This project focuses on three important SQL Server topics:
 | Stored Procedures |        20 | 10 Beginner + 10 Intermediate     |
 | **Total**         |    **60** | **30 Beginner + 30 Intermediate** |
 
-Each exercise is based on a business scenario and is documented in the accompanying practice material with a problem statement, task, hint, T-SQL implementation and explanation. Completed exercise scripts are saved in their respective module folders. Currently, all 20 Views exercises, all 10 Beginner Indexes exercises and Intermediate Indexes Q11–Q14 are implemented. Intermediate Indexes Q16–Q20 and all Stored Procedures exercises remain pending.
+Each exercise is based on a business scenario and is documented in the accompanying practice material with a problem statement, task, hint, T-SQL implementation and explanation. Completed exercise scripts are saved in their respective module folders. Currently, all 20 Views exercises, all 10 Beginner Indexes exercises and Intermediate Indexes Q11–Q16 are implemented. Intermediate Indexes Q17–Q20 and all Stored Procedures exercises remain pending.
 
 ## Database Context
 
@@ -138,7 +138,7 @@ The questions below describe the View exercises. Q1–Q10 are implemented in `01
 
 **20 Questions · 10 Beginner + 10 Intermediate**
 
-The questions below describe the Index exercises. Beginner Q1–Q10 are implemented in `02_Indexes/01_Beginner.sql`, and Intermediate Q11–Q15 are implemented in `02_Indexes/02_Intermediate.sql`. The setup script creates clustered primary-key indexes and the unique constraint on `Users.Email`; it does not create the additional exercise indexes.
+The questions below describe the Index exercises. Beginner Q1–Q10 are implemented in `02_Indexes/01_Beginner.sql`, and Intermediate Q11–Q16 are implemented in `02_Indexes/02_Intermediate.sql`. The setup script creates clustered primary-key indexes and the unique constraint on `Users.Email`; it does not create the additional exercise indexes.
 
 ### Learning Objectives
 
@@ -177,7 +177,7 @@ The questions below describe the Index exercises. Beginner Q1–Q10 are implemen
 | Q13      | <u>Completed</u> — inspect `IX_Orders_UserID_OrderDate` and the existing `IX_Orders_OrderDate`, then test searches by `UserID` and `OrderDate` separately to demonstrate the leftmost-prefix principle; no duplicate index is created.                                                                 |
 | Q14      | <u>Completed</u> — check `sys.indexes` for `IX_Orders_UserID`; if that named index does not exist, create it as a nonclustered index on `dbo.Orders(UserID)`, then verify its type and uniqueness.                                                                                                     |
 | Q15      | <u>Completed</u> — retrieve fragmentation statistics for `dbo.Orders` indexes using `sys.dm_db_index_physical_stats` in `LIMITED` mode; join `sys.indexes` to return index names and report fragmentation percentage and page count. Consider page count, workload and performance before maintenance. |
-| Q16      | Reorganise an index using ALTER INDEX REORGANIZE.                                                                                                                                                                                                                                                      |
+| Q16      | <u>Completed</u> — inspect fragmentation and page count for the existing `IX_Orders_OrderDate` index before and after maintenance, then reorganise it using `ALTER INDEX ... REORGANIZE` on `dbo.Orders`.                                                                                              |
 | Q17      | Rebuild an index using ALTER INDEX REBUILD.                                                                                                                                                                                                                                                            |
 | Q18      | Inspect index usage statistics using `sys.dm_db_index_usage_stats`.                                                                                                                                                                                                                                    |
 | Q19      | Create an index with FILLFACTOR = 80.                                                                                                                                                                                                                                                                  |
@@ -294,7 +294,8 @@ The questions below describe the Stored Procedure exercises to be implemented. T
 - [x] Complete Intermediate Indexes Q13: inspect existing composite and single-column indexes and test the leftmost-prefix principle.
 - [x] Complete Intermediate Indexes Q14: inspect `sys.indexes`, create `IX_Orders_UserID` on `dbo.Orders(UserID)` when that named index is absent, and verify its properties.
 - [x] Complete Intermediate Indexes Q15: inspect fragmentation for `dbo.Orders` indexes using `sys.dm_db_index_physical_stats` in `LIMITED` mode; retrieve fragmentation percentage and page count.
-- [ ] Complete the remaining 5 Intermediate Indexes exercises (Q16–Q20).
+- [x] Complete Intermediate Indexes Q16: inspect `IX_Orders_OrderDate` fragmentation before and after maintenance, then reorganise the existing index using `ALTER INDEX ... REORGANIZE`.
+- [ ] Complete the remaining 4 Intermediate Indexes exercises (Q17–Q20).
 - [ ] Complete 10 Beginner Stored Procedures exercises.
 - [ ] Complete 10 Intermediate Stored Procedures exercises.
 - [x] Inspect query execution plans for Beginner Indexes Q10 and Intermediate Indexes Q13.

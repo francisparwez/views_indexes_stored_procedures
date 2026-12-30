@@ -168,3 +168,44 @@ FROM sys.dm_db_index_physical_stats (
 WHERE
     i.name IS NOT NULL;
 GO
+
+-- Q16. Reorganise an index
+-- Problem: The database administrator has decided that a particular Orders index needs reorganisation.
+-- Task: Reorganise IX_Orders_OrderDate .
+-- Hint: ALTER INDEX , REORGANIZE .
+
+-- Explanation: REORGANIZE performs an online, incremental defragmentation of the leaf level of an index. It is generally less resource-intensive than a rebuild.
+
+USE EcommerceDB;
+GO
+
+SELECT
+    OBJECT_NAME (ips.object_id) AS TableName,
+    i.name AS IndexName,
+    ips.avg_fragmentation_in_percent AS FragmentationPercentage,
+    ips.page_count AS PageCount
+FROM sys.dm_db_index_physical_stats (
+        DB_ID (), OBJECT_ID ('dbo.Orders'), NULL, NULL, 'LIMITED'
+    ) AS ips
+    INNER JOIN sys.indexes AS i ON ips.object_id = i.object_id
+    AND ips.index_id = i.index_id
+WHERE
+    i.name = 'IX_Orders_OrderDate';
+GO
+
+ALTER INDEX IX_Orders_OrderDate ON dbo.Orders REORGANIZE;
+GO
+
+SELECT
+    OBJECT_NAME (ips.object_id) AS TableName,
+    i.name AS IndexName,
+    ips.avg_fragmentation_in_percent AS FragmentationPercentage,
+    ips.page_count AS PageCount
+FROM sys.dm_db_index_physical_stats (
+        DB_ID (), OBJECT_ID ('dbo.Orders'), NULL, NULL, 'LIMITED'
+    ) AS ips
+    INNER JOIN sys.indexes AS i ON ips.object_id = i.object_id
+    AND ips.index_id = i.index_id
+WHERE
+    i.name = 'IX_Orders_OrderDate';
+GO
