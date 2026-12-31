@@ -209,3 +209,19 @@ FROM sys.dm_db_index_physical_stats (
 WHERE
     i.name = 'IX_Orders_OrderDate';
 GO
+
+-- Q17. Rebuild an index
+-- Problem: An Orders index requires a full rebuild based on the administrator's maintenance assessment.
+-- Task: Rebuild IX_Orders_OrderDate.
+-- Hint:
+--     ALTER INDEX
+--     REBUILD
+
+-- Explanation: REBUILD recreates the index structure and updates index statistics as part of the operation.
+-- The operation can consume considerable CPU, memory and transaction log resources. Its online availability depends on SQL Server edition, version and index characteristics.
+
+USE EcommerceDB;
+GO
+
+ALTER INDEX IX_Orders_OrderDate ON Orders REBUILD;
+GO
