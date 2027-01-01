@@ -225,3 +225,32 @@ GO
 
 ALTER INDEX IX_Orders_OrderDate ON Orders REBUILD;
 GO
+
+-- Q18. Identify unused indexes
+-- Problem: The database administrator wants to investigate whether an index is being used.
+-- Task: Retrieve index usage statistics for Orders.
+-- Hint: sys.dm_db_index_usage_stats
+
+SELECT
+    OBJECT_NAME (i.object_id) AS TableName,
+    i.name AS IndexName,
+    ius.user_seeks,
+    ius.user_scans,
+    ius.user_lookups,
+    ius.user_updates
+FROM sys.indexes i
+    LEFT JOIN sys.dm_db_index_usage_stats ius ON i.object_id = ius.object_id
+    AND i.index_id = ius.index_id
+    AND ius.database_id = DB_ID ()
+WHERE
+    i.object_id = OBJECT_ID ('dbo.Orders')
+    AND i.index_id > 0;
+GO
+
+-- Explanation:
+-- user_seeks : Number of user seeks.
+-- user_scans : Number of user scans.
+-- user_lookups : Number of user lookups.
+-- user_updates : Number of user update operations affecting the index.
+-- Important: These statistics reset when SQL Server restarts and may be affected by database
+-- lifecycle events. Do not drop an index solely because its usage counters are currently zero.

@@ -1,6 +1,6 @@
 # SQL Server: Views, Indexes & Stored Procedures
 
-A practical Microsoft SQL Server (T-SQL) learning project containing **60 beginner-to-intermediate exercises** built around a shared e-commerce database. The database setup script creates the schema, inserts sample records and runs verification queries. Beginner Views Q1–Q10 and Intermediate Views Q11–Q20 are implemented in `01_Views/01_Beginner.sql` and `01_Views/02_Intermediate.sql`, respectively. Beginner Indexes Q1–Q10 and Intermediate Indexes Q11–Q17 are implemented in `02_Indexes/01_Beginner.sql` and `02_Indexes/02_Intermediate.sql`; the remaining Indexes and Stored Procedures exercises are to be implemented.
+A practical Microsoft SQL Server (T-SQL) learning project containing **60 beginner-to-intermediate exercises** built around a shared e-commerce database. The database setup script creates the schema, inserts sample records and runs verification queries. Beginner Views Q1–Q10 and Intermediate Views Q11–Q20 are implemented in `01_Views/01_Beginner.sql` and `01_Views/02_Intermediate.sql`, respectively. Beginner Indexes Q1–Q10 and Intermediate Indexes Q11–Q18 are implemented in `02_Indexes/01_Beginner.sql` and `02_Indexes/02_Intermediate.sql`; the remaining Indexes and Stored Procedures exercises are to be implemented.
 
 ## Project Overview
 
@@ -13,7 +13,7 @@ This project focuses on three important SQL Server topics:
 | Stored Procedures |        20 | 10 Beginner + 10 Intermediate     |
 | **Total**         |    **60** | **30 Beginner + 30 Intermediate** |
 
-Each exercise is based on a business scenario and is documented in the accompanying practice material with a problem statement, task, hint, T-SQL implementation and explanation. Completed exercise scripts are saved in their respective module folders. Currently, all 20 Views exercises, all 10 Beginner Indexes exercises and Intermediate Indexes Q11–Q17 are implemented. Intermediate Indexes Q18–Q20 and all Stored Procedures exercises remain pending.
+Each exercise is based on a business scenario and is documented in the accompanying practice material with a problem statement, task, hint, T-SQL implementation and explanation. Completed exercise scripts are saved in their respective module folders. Currently, all 20 Views exercises, all 10 Beginner Indexes exercises and Intermediate Indexes Q11–Q18 are implemented. Intermediate Indexes Q19–Q20 and all Stored Procedures exercises remain pending.
 
 ## Database Context
 
@@ -138,7 +138,7 @@ The questions below describe the View exercises. Q1–Q10 are implemented in `01
 
 **20 Questions · 10 Beginner + 10 Intermediate**
 
-The questions below describe the Index exercises. Beginner Q1–Q10 are implemented in `02_Indexes/01_Beginner.sql`, and Intermediate Q11–Q17 are implemented in `02_Indexes/02_Intermediate.sql`. The setup script creates clustered primary-key indexes and the unique constraint on `Users.Email`; it does not create the additional exercise indexes.
+The questions below describe the Index exercises. Beginner Q1–Q10 are implemented in `02_Indexes/01_Beginner.sql`, and Intermediate Q11–Q18 are implemented in `02_Indexes/02_Intermediate.sql`. The setup script creates clustered primary-key indexes and the unique constraint on `Users.Email`; it does not create the additional exercise indexes.
 
 ### Learning Objectives
 
@@ -179,7 +179,7 @@ The questions below describe the Index exercises. Beginner Q1–Q10 are implemen
 | Q15      | <u>Completed</u> — retrieve fragmentation statistics for `dbo.Orders` indexes using `sys.dm_db_index_physical_stats` in `LIMITED` mode; join `sys.indexes` to return index names and report fragmentation percentage and page count. Consider page count, workload and performance before maintenance. |
 | Q16      | <u>Completed</u> — inspect fragmentation and page count for the existing `IX_Orders_OrderDate` index before and after maintenance, then reorganise it using `ALTER INDEX ... REORGANIZE` on `dbo.Orders`.                                                                                              |
 | Q17      | <u>Completed</u> — rebuild the existing `IX_Orders_OrderDate` index on `dbo.Orders` using `ALTER INDEX ... REBUILD`; the operation recreates the index structure and updates its statistics.                                                                                                           |
-| Q18      | Inspect index usage statistics using `sys.dm_db_index_usage_stats`.                                                                                                                                                                                                                                    |
+| Q18      | <u>Completed</u> — retrieve usage statistics for indexes on `dbo.Orders` using `sys.dm_db_index_usage_stats` and a `LEFT JOIN` to report seeks, scans, lookups and updates; consider that counters reset after SQL Server restarts and do not drop indexes based only on zero usage.                   |
 | Q19      | Create an index with FILLFACTOR = 80.                                                                                                                                                                                                                                                                  |
 | Q20      | Review missing-index recommendations using SQL Server DMVs.                                                                                                                                                                                                                                            |
 
@@ -296,7 +296,8 @@ The questions below describe the Stored Procedure exercises to be implemented. T
 - [x] Complete Intermediate Indexes Q15: inspect fragmentation for `dbo.Orders` indexes using `sys.dm_db_index_physical_stats` in `LIMITED` mode; retrieve fragmentation percentage and page count.
 - [x] Complete Intermediate Indexes Q16: inspect `IX_Orders_OrderDate` fragmentation before and after maintenance, then reorganise the existing index using `ALTER INDEX ... REORGANIZE`.
 - [x] Complete Intermediate Indexes Q17: rebuild the existing `IX_Orders_OrderDate` index on `dbo.Orders` using `ALTER INDEX ... REBUILD`.
-- [ ] Complete the remaining 3 Intermediate Indexes exercises (Q18–Q20).
+- [x] Complete Intermediate Indexes Q18: retrieve `dbo.Orders` index usage statistics using `sys.dm_db_index_usage_stats`, including seeks, scans, lookups and updates; account for statistics resets and avoid treating zero counters alone as proof that an index is unused.
+- [ ] Complete the remaining 2 Intermediate Indexes exercises (Q19–Q20).
 - [ ] Complete 10 Beginner Stored Procedures exercises.
 - [ ] Complete 10 Intermediate Stored Procedures exercises.
 - [x] Inspect query execution plans for Beginner Indexes Q10 and Intermediate Indexes Q13.
